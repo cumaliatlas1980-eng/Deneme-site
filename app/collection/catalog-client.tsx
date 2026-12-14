@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
-import { productConcepts, type CollectionCategory } from "@/lib/catalog";
+import { type CollectionCategory, type ProductConcept } from "@/lib/catalog";
 
 type Filter = "all" | CollectionCategory;
 
@@ -13,14 +13,14 @@ const filters: { value: Filter; label: string }[] = [
   { value: "unisex", label: "UNISEX" }
 ];
 
-export default function CatalogClient({ initialCategory = "all" }: { initialCategory?: Filter }) {
+export default function CatalogClient({ initialCategory = "all", products }: { initialCategory?: Filter; products: ProductConcept[] }) {
   const [filter, setFilter] = useState<Filter>(initialCategory);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
 
   const visibleProducts = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("tr");
-    return productConcepts.filter((product) => {
+    return products.filter((product) => {
       const matchesFilter = filter === "all" || product.category === filter;
       const matchesQuery = !term || [
         product.name,
@@ -30,7 +30,7 @@ export default function CatalogClient({ initialCategory = "all" }: { initialCate
       ].join(" ").toLocaleLowerCase("tr").includes(term);
       return matchesFilter && matchesQuery;
     });
-  }, [filter, query]);
+  }, [filter, query, products]);
 
   return (
     <main className="catalog-page">
