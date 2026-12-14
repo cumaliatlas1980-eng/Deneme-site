@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
-import { type CollectionCategory, type ProductConcept } from "@/lib/catalog";
+import { type CollectionCategory, type ProductConcept } from "@/lib/catalog";\nimport WishlistButton from "@/components/wishlist-button";
 
 type Filter = "all" | CollectionCategory;
 
@@ -99,12 +99,15 @@ export default function CatalogClient({ initialCategory = "all", products }: { i
           <div className="catalog-product-grid">
             {visibleProducts.map((product, index) => (
               <article className="catalog-product" key={product.slug}>
-                <Link className="catalog-product-image" href={`/collection/${product.slug}`}>
-                  <img src={product.image} alt={product.imageAlt} loading={index < 2 ? "eager" : "lazy"} />
-                  <span className="catalog-product-code">{product.code}</span>
-                  <span className="catalog-concept-label">TASARIM KONSEPTİ</span>
-                  <span className="catalog-product-open"><ArrowUpRight size={19} /></span>
-                </Link>
+                <div className="catalog-product-media">
+                  <Link className="catalog-product-image" href={`/collection/${product.slug}`}>
+                    <img src={product.image} alt={product.imageAlt} loading={index < 2 ? "eager" : "lazy"} />
+                    <span className="catalog-product-code">{product.code}</span>
+                    <span className="catalog-concept-label">TASARIM KONSEPTİ</span>
+                    <span className="catalog-product-open"><ArrowUpRight size={19} /></span>
+                  </Link>
+                  <WishlistButton slug={product.slug} />
+                </div>
                 <div className="catalog-product-meta">
                   <div>
                     <span className="catalog-product-category">{product.categoryLabel} / {product.tag}</span>
