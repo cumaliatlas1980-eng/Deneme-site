@@ -14,7 +14,9 @@ export async function GET() {
       const sql = getDatabase();
       if (sql) {
         const result = await sql`SELECT 1 AS healthy`;
-        databaseConnected = result.length > 0;
+        databaseConnected = Array.isArray(result)
+          ? result.length > 0
+          : "rows" in result && Array.isArray(result.rows) && result.rows.length > 0;
       }
     } catch {
       // Do not expose connection details, credentials, or provider error messages.
