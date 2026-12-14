@@ -43,25 +43,27 @@ export const productConcepts: ProductConcept[] = [
     targetWeight: "350–420 GSM hedefi"
   },
   {
-    slug: "sculpted-tailoring-blazer",
-    code: "AT-002-W",
-    name: "Sculpted Tailoring Blazer",
-    category: "women",
-    categoryLabel: "WOMENSWEAR",
-    tag: "CONTEMPORARY CLASSIC",
-    image: "https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg",
-    imageAlt: "ATLASEN kadın giyim için espresso kahverengi oversize blazer ve taş rengi pantolon tasarım görünümü",
-    summary: "Terzilikten gelen netlik, modern rahatlıkla yeniden yorumlanıyor.",
-    story: "ATLASEN kadın koleksiyonu için geliştirilen görünüm çalışması. Espresso tonlu üst katman, taş rengi alt parçayla dengelenir; klasik ceket dili daha rahat oranlar ve mimari dikiş çizgileriyle ele alınır.",
-    materialTarget: "Kumaş kompozisyonu, yüzey karakteri ve astar seçimi tedarikçi numuneleriyle belirlenecek.",
-    fitTarget: "Rahat omuz, dengeli oversized oran ve vücuda baskı yapmayan yapı.",
+    slug: "star-map-heavy-tee",
+    code: "AT-002-U",
+    name: "Star Map Heavy Tee",
+    category: "unisex",
+    categoryLabel: "UNISEX",
+    tag: "ASTRAL STUDY",
+    image: "/tee-concept.svg",
+    imageAlt: "ATLASEN Star Map Heavy Tee için siyah tişört silüeti, yıldız haritası ve gümüş mikro semboller içeren özgün tasarım illüstrasyonu",
+    summary: "Yıldız haritası, sessiz bir grafik diline dönüşüyor.",
+    story: "İlk koleksiyonun grafik parçası. Yıldızlar yönü ve hayalleri, aralarındaki ince çizgiler kişisel yolu temsil eder. Grafik yerleşim büyük ve gürültülü olmak yerine, yakından fark edilen dengeli bir kompozisyon olarak tasarlanır.",
+    materialTarget: "Ağır pamuk jersey; yaklaşık 230 GSM tasarım hedefi. Elyaf kompozisyonu ve gramaj kumaş numunesiyle doğrulanacak.",
+    fitTarget: "Boxy-relaxed; dengeli gövde genişliği, rahat kol ve temiz yaka oranı.",
     signatureDetails: [
-      "Mimari dikiş çizgileri ve temiz iç bitiş",
-      "Dengeli omuz ve kol oranları",
-      "Konforlu hareket alanı",
-      "ATLASEN özel iç etiket ve bakım etiketi sistemi"
+      "Özgün yıldız haritası ve mikro sembol kompozisyonu",
+      "Mat gümüş tonlu ince nakış veya yüksek kaliteli baskı hedefi",
+      "Temiz ribana yaka ve güçlendirilmiş omuz dikişi",
+      "Özel iç marka etiketi ve hikâye etiketi",
+      "Yıkama sonrası çekme ve baskı/nakış dayanım testleri"
     ],
-    stage: "Görünüm konsepti — kalıp ve ürün teknik föyü geliştirilecek"
+    stage: "Tasarım konsepti — grafik, kumaş ve numune doğrulaması bekliyor",
+    targetWeight: "Yaklaşık 230 GSM hedefi"
   },
   {
     slug: "architectural-panel-trouser",
@@ -84,6 +86,27 @@ export const productConcepts: ProductConcept[] = [
     ],
     stage: "Tasarım hedefi — kalıp ve kumaş numunesi bekliyor",
     targetWeight: "300–380 GSM hedefi"
+  },
+  {
+    slug: "sculpted-tailoring-blazer",
+    code: "AT-004-W",
+    name: "Sculpted Tailoring Blazer",
+    category: "women",
+    categoryLabel: "WOMENSWEAR",
+    tag: "CONTEMPORARY CLASSIC",
+    image: "https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg",
+    imageAlt: "ATLASEN kadın giyim için espresso kahverengi oversize blazer ve taş rengi pantolon tasarım görünümü",
+    summary: "Terzilikten gelen netlik, modern rahatlıkla yeniden yorumlanıyor.",
+    story: "ATLASEN kadın koleksiyonu için geliştirilen görünüm çalışması. Espresso tonlu üst katman, taş rengi alt parçayla dengelenir; klasik ceket dili daha rahat oranlar ve mimari dikiş çizgileriyle ele alınır.",
+    materialTarget: "Kumaş kompozisyonu, yüzey karakteri ve astar seçimi tedarikçi numuneleriyle belirlenecek.",
+    fitTarget: "Rahat omuz, dengeli oversized oran ve vücuda baskı yapmayan yapı.",
+    signatureDetails: [
+      "Mimari dikiş çizgileri ve temiz iç bitiş",
+      "Dengeli omuz ve kol oranları",
+      "Konforlu hareket alanı",
+      "ATLASEN özel iç etiket ve bakım etiketi sistemi"
+    ],
+    stage: "Görünüm konsepti — kalıp ve ürün teknik föyü geliştirilecek"
   }
 ];
 
