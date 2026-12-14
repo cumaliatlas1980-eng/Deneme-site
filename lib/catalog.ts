@@ -1,4 +1,4 @@
-export type CollectionCategory = "women" | "unisex";
+export type CollectionCategory = "women" | "men" | "unisex" | "accessories" | "lifestyle";
 
 export type ProductConcept = {
   slug: string;
