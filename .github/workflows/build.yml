@@ -13,19 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout main branch
-        uses: actions/checkout@v4
-        with:
-          ref: refs/heads/main
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
+      - name: Download source archive
+        run: |
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://codeload.github.com/cumaliatlas1980-eng/Deneme-site/zip/refs/heads/main \
+            --output source.zip
+          unzip -q source.zip -d source
+
       - name: Install dependencies
+        working-directory: source/Deneme-site-main
         run: npm install --no-audit --no-fund
 
       - name: Build production application
+        working-directory: source/Deneme-site-main
         run: npm run build
