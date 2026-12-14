@@ -34,14 +34,14 @@ const collectionStories = [
   },
   {
     id: "02",
-    slug: "sculpted-tailoring-blazer",
-    title: "Contemporary Structure",
-    subtitle: "WOMENSWEAR",
-    category: "Kadın",
-    description: "Klasik terzilik çizgileri, rahat oranlar ve yumuşak bir güç.",
-    image: media.women,
-    alt: "Taş tonlarında mimari kesimli kadın kombin konsepti",
-    imageClass: "story-image-women"
+    slug: "star-map-heavy-tee",
+    title: "The Star Map Tee",
+    subtitle: "UNISEX / GRAPHIC STUDY",
+    category: "Unisex",
+    description: "Yıldızlar yönü, ince çizgiler kişisel yolu anlatır.",
+    image: "/tee-concept.svg",
+    alt: "ATLASEN Star Map Heavy Tee siyah tişört ve yıldız haritası illüstrasyonu",
+    imageClass: "story-image-tee"
   },
   {
     id: "03",
