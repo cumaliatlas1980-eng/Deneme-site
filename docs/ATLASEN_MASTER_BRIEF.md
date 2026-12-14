@@ -143,3 +143,54 @@ Tool availability in ChatGPT does not mean the public website is connected to th
 - Existing integration dashboard reports configuration readiness only; it does not prove a third-party API is authenticated or operational.
 
 **Engineering principle:** Build the smallest real, secure, verifiable version of each module. Avoid decorative mockups that imply functionality which does not exist.
+
+
+## 13. Development log — 14 December 2026
+
+### Storefront / design
+- Replaced the previous generic editorial/news-like appearance with a premium fashion-house visual system built around the ATLASEN earth palette and original campaign artwork.
+- The homepage now prioritises Collection 001 product discovery before the brand philosophy section.
+- Women and unisex category paths open the collection catalogue with the relevant filter.
+- Added a responsive collection catalogue with search, category filtering and concept product detail routes.
+- Added the Anatomical Heart visual story and product-development targets. These remain concept descriptions until physical samples have passed tests.
+- Added branded loading, error and not-found states; ATLASEN monogram favicon and web manifest.
+- Added a measurement/fit guide. It intentionally does not publish unverified size charts.
+- Added browser-local favourites with a live header count, collection/product save controls and a dedicated wishlist page. Favourites are not account-synchronised yet.
+
+### Creative assets
+Four original concept/campaign images are stored at the Creative Claw CDN and referenced by the storefront:
+1. Campaign hero with women and menswear/unisex styling.
+2. Womenswear lookbook image.
+3. Unisex lookbook image.
+4. Anatomical Heart hoodie design-detail image.
+
+These are AI-generated campaign/design-concept visuals; they are not photographs of manufactured stock, approved samples or proof of product availability.
+
+### Database / preview infrastructure
+- Neon project: `divine-glade-77473019`; PostgreSQL database: `atlasen`.
+- A separate validation branch `atlasen-schema-validation-20261214` (`br-bold-poetry-bhf435nj`) was created from the default production branch.
+- The commerce core and catalog-content migrations were applied and tested on that isolated branch. The schema currently has 29 tables.
+- Collection 001 seed data inserts three concept-only products and three concept image records, without creating prices, variants, inventory or sales stock.
+- A restricted application role `atlasen_app_preview` was created for staging read/write access. A server-only `DATABASE_URL` is configured in Vercel Preview and Development only; no production database connection is set.
+- The catalog repository reads the staging database when configured and otherwise falls back to static concept data. Health checks only expose a generic connection status, not credentials or connection strings.
+- No migration has been applied to the default Neon production branch.
+
+### Quality / delivery status
+- GitHub Actions downloads the exact triggering source archive, installs dependencies and runs the Next.js production build. This avoids the repository checkout client's SHA-format incompatibility.
+- Latest verified successful CI commit at this update: `efee0686fe36f737c5300364a1e33c3e13782512fae980422715b24cc24bd243`.
+- Dependabot weekly npm update/security pull requests are enabled.
+- The latest Vercel Production deployment at the time of this update is still behind the latest `main` commit. The most recent confirmed Production deployment is `dpl_FCnpd3Kxh7ZUHRcS9A5StiGr5UzX` (commit `3e33e495afaf9ee0fb768e8e0dad9c0aa3794c9b6275fc0b61f1f9a9eb397059`). The current `main` commit does not yet have a Vercel deployment record.
+- The deployed production URL was verified to return 200 for the homepage and `/collection`; `/wishlist` and `/size-guide` were not present on that older deployment when checked. Those routes exist in source and have passed the latest CI build.
+- A Vercel deployment attempt previously returned a daily API quota response; do not attempt to bypass provider limits. Allow the linked GitHub integration / Vercel quota to resume normally and then verify the exact production deployment.
+
+### Not yet production-ready
+- Physical sample approval, size grading, materials and supplier/production cost confirmation.
+- Real SKUs, variants, approved retail pricing, inventory, warehouse and fulfilment rules.
+- Customer authentication, verified email, RBAC, MFA and a properly protected admin/studio.
+- Payment provider, signed webhook processing, refunds, invoicing/tax treatment and shipping carrier integration.
+- Verified company identity, legal notices, privacy/marketing consent, distance-sales, returns and related jurisdiction-specific disclosures.
+- Designer submission upload storage, terms/IP rights acceptance, human review and designer earnings/payout workflow.
+- Klaviyo, HubSpot, PostHog, Canva and creative tools are not automatically connected to the public site merely because their ChatGPT integrations are available. Provider credentials and verified workflows are still required.
+- Daybreak security scan could not be run in this workspace because access was denied; no scan result should be claimed.
+
+**Never label the current concept catalogue as purchasable stock.** Do not enable checkout, fake prices, fake inventory, fake product reviews or fake customer activity until the related system and real-world information are in place.
