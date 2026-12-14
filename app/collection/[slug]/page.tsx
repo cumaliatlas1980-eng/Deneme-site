@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { getCatalogProductBySlug, getCatalogProducts } from "@/lib/catalog-repository";
-import { notFound } from "next/navigation";
+import { notFound } from "next/navigation";\nimport WishlistButton from "@/components/wishlist-button";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -53,7 +53,7 @@ export default async function ProductConceptPage({ params }: Props) {
         <div className="product-detail-information">
           <p className="product-detail-category">{product.categoryLabel} / {product.tag}</p>
           <p className="product-detail-code">ATLASEN — {product.code}</p>
-          <h1>{product.name}</h1>
+          <div className="product-detail-title-row"><h1>{product.name}</h1><WishlistButton slug={product.slug} className="product-detail-wishlist" /></div>
           <p className="product-detail-summary">{product.summary}</p>
 
           <div className="product-detail-status">
