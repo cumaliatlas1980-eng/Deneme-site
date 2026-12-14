@@ -170,17 +170,18 @@ These are AI-generated campaign/design-concept visuals; they are not photographs
 - Neon project: `divine-glade-77473019`; PostgreSQL database: `atlasen`.
 - A separate validation branch `atlasen-schema-validation-20261214` (`br-bold-poetry-bhf435nj`) was created from the default production branch.
 - The commerce core and catalog-content migrations were applied and tested on that isolated branch. The schema currently has 29 tables.
-- Collection 001 seed data inserts three concept-only products and three concept image records, without creating prices, variants, inventory or sales stock.
+- Collection 001 is aligned with the approved three-piece capsule: `AT-001-U` Anatomical Heart Zip Hoodie, `AT-002-U` Star Map Heavy Tee, and `AT-003-U` Architectural Panel Trouser. `AT-004-W` Sculpted Tailoring Blazer remains a separate additional womenswear concept. All are concept-only and have no live prices, variants, inventory or sales stock.
 - A restricted application role `atlasen_app_preview` was created for staging read/write access. A server-only `DATABASE_URL` is configured in Vercel Preview and Development only; no production database connection is set.
 - The catalog repository reads the staging database when configured and otherwise falls back to static concept data. Health checks only expose a generic connection status, not credentials or connection strings.
-- No migration has been applied to the default Neon production branch.
+- The additive commerce schema and Collection 001 concept records have now been applied to the default Neon production branch after confirming it had no application tables. A pre-change snapshot branch, `atlasen-production-pre-schema-20261214`, was created first.
+- Production uses a dedicated read-only database role `atlasen_catalog_ro` for public catalogue reads. Vercel `DATABASE_URL` has been configured for Production as a sensitive environment variable; a new deployment is required for the running function bundle to receive it.
 
 ### Quality / delivery status
 - GitHub Actions downloads the exact triggering source archive, installs dependencies and runs the Next.js production build. This avoids the repository checkout client's SHA-format incompatibility.
 - Latest verified successful CI commit at this update: `efee0686fe36f737c5300364a1e33c3e13782512fae980422715b24cc24bd243`.
 - Dependabot weekly npm update/security pull requests are enabled.
 - The latest Vercel Production deployment at the time of this update is still behind the latest `main` commit. The most recent confirmed Production deployment is `dpl_FCnpd3Kxh7ZUHRcS9A5StiGr5UzX` (commit `3e33e495afaf9ee0fb768e8e0dad9c0aa3794c9b6275fc0b61f1f9a9eb397059`). The current `main` commit does not yet have a Vercel deployment record.
-- The deployed production URL was verified to return 200 for the homepage and `/collection`; `/wishlist` and `/size-guide` were not present on that older deployment when checked. Those routes exist in source and have passed the latest CI build.
+- The deployed production URL was later verified to return 200 for `/`, `/collection`, `/wishlist`, `/size-guide` and `/collection/star-map-heavy-tee`. The production deployment must still be checked after the Production database environment variable was added, so the `/api/health` response confirms an actual database connection.
 - A Vercel deployment attempt previously returned a daily API quota response; do not attempt to bypass provider limits. Allow the linked GitHub integration / Vercel quota to resume normally and then verify the exact production deployment.
 
 ### Not yet production-ready
