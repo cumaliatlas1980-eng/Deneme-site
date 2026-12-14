@@ -549,7 +549,8 @@ img { display: block; max-width: 100%; }
   .system-back-link { margin: 21px 0 0; }
   .system-page-bottom { font-size: 6px; min-height: 51px; }
 }
-\n
+
+
 /* Functional browser-saved wishlist */
 .header-wishlist {
   display: inline-flex;
