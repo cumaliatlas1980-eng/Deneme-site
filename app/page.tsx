@@ -126,8 +126,8 @@ export default function Home() {
 
         <nav className="primary-nav" aria-label="Ana menü">
           <a href="/collection">KOLEKSİYON</a>
-          <a href="/collection">KADIN</a>
-          <a href="/collection">UNISEX</a>
+          <a href="/collection?category=women">KADIN</a>
+          <a href="/collection?category=unisex">UNISEX</a>
           <a href="#atelier">ATELIER</a>
         </nav>
 
@@ -151,8 +151,8 @@ export default function Home() {
         {menuOpen && (
           <div className="mobile-nav">
             <a href="/collection" onClick={closeMenu}>KOLEKSİYON <ArrowUpRight size={16} /></a>
-            <a href="/collection" onClick={closeMenu}>KADIN <ArrowUpRight size={16} /></a>
-            <a href="/collection" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>
+            <a href="/collection?category=women" onClick={closeMenu}>KADIN <ArrowUpRight size={16} /></a>
+            <a href="/collection?category=unisex" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>
             <a href="#atelier" onClick={closeMenu}>ATELIER <ArrowUpRight size={16} /></a>
             <a href="#journal" onClick={closeMenu}>JOURNAL <ArrowUpRight size={16} /></a>
           </div>
@@ -286,7 +286,7 @@ export default function Home() {
         </div>
 
         <div className="category-grid">
-          <a className="category-card category-women" id="women" href="/collection">
+          <a className="category-card category-women" id="women" href="/collection?category=women">
             <img src={media.women} alt="ATLASEN kadın koleksiyonu için espresso ceket ve taş pantolon görünümü" loading="lazy" />
             <div className="category-shade" />
             <div className="category-index">01 / WOMENSWEAR</div>
@@ -295,7 +295,7 @@ export default function Home() {
               <span className="round-arrow"><ArrowUpRight size={21} /></span>
             </div>
           </a>
-          <a className="category-card category-unisex" id="unisex" href="/collection">
+          <a className="category-card category-unisex" id="unisex" href="/collection?category=unisex">
             <img src={media.unisex} alt="ATLASEN unisex koleksiyonu için zeytin overshirt ve koyu pantolon görünümü" loading="lazy" />
             <div className="category-shade" />
             <div className="category-index">02 / UNISEX</div>
