@@ -708,4 +708,5 @@ img { display: block; max-width: 100%; }
   .fit-guide-footnote span { display:block; margin-bottom:10px; }
   .fit-guide-footnote p { font-size:8px; }
 }
-.product-fit-link { display:inline-flex; align-items:center; gap:10px; color:#55554b; border-bottom:1px solid var(--line); padding-bottom:8px; font-size:8px; font-weight:700; letter-spacing:.13em; margin:0 0 8px; }\n.product-fit-link:hover { color:var(--wine); }\n
+.product-fit-link { display:inline-flex; align-items:center; gap:10px; color:#55554b; border-bottom:1px solid var(--line); padding-bottom:8px; font-size:8px; font-weight:700; letter-spacing:.13em; margin:0 0 8px; }
+.product-fit-link:hover { color:var(--wine); }
