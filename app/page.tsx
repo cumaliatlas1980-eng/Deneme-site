@@ -3,11 +3,8 @@
 import { useMemo, useState } from "react";
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronDown,
-  Heart,
   Menu,
   Search,
   ShoppingBag,
@@ -25,6 +22,7 @@ const media = {
 const collectionStories = [
   {
     id: "01",
+    slug: "anatomical-heart-zip-hoodie",
     title: "The Anatomical Heart",
     subtitle: "SIGNATURE STUDY",
     category: "İmza tasarım",
@@ -35,6 +33,7 @@ const collectionStories = [
   },
   {
     id: "02",
+    slug: "sculpted-tailoring-blazer",
     title: "Contemporary Structure",
     subtitle: "WOMENSWEAR",
     category: "Kadın",
@@ -45,6 +44,7 @@ const collectionStories = [
   },
   {
     id: "03",
+    slug: "architectural-panel-trouser",
     title: "The Modern Uniform",
     subtitle: "UNISEX",
     category: "Unisex",
@@ -125,9 +125,9 @@ export default function Home() {
         </a>
 
         <nav className="primary-nav" aria-label="Ana menü">
-          <a href="#collection">KOLEKSİYON</a>
-          <a href="#women">KADIN</a>
-          <a href="#unisex">UNISEX</a>
+          <a href="/collection">KOLEKSİYON</a>
+          <a href="/collection">KADIN</a>
+          <a href="/collection">UNISEX</a>
           <a href="#atelier">ATELIER</a>
         </nav>
 
@@ -142,17 +142,17 @@ export default function Home() {
             <span>ARA</span>
           </button>
           <a className="header-journal" href="#journal">JOURNAL</a>
-          <a className="header-bag" href="#first-drop" aria-label="İlk koleksiyon">
+          <a className="header-bag" href="/collection" aria-label="Koleksiyonu aç">
             <ShoppingBag size={17} />
-            <span>FIRST DROP</span>
+            <span>SHOP COLLECTION</span>
           </a>
         </div>
 
         {menuOpen && (
           <div className="mobile-nav">
-            <a href="#collection" onClick={closeMenu}>KOLEKSİYON <ArrowUpRight size={16} /></a>
-            <a href="#women" onClick={closeMenu}>KADIN <ArrowUpRight size={16} /></a>
-            <a href="#unisex" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>
+            <a href="/collection" onClick={closeMenu}>KOLEKSİYON <ArrowUpRight size={16} /></a>
+            <a href="/collection" onClick={closeMenu}>KADIN <ArrowUpRight size={16} /></a>
+            <a href="/collection" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>
             <a href="#atelier" onClick={closeMenu}>ATELIER <ArrowUpRight size={16} /></a>
             <a href="#journal" onClick={closeMenu}>JOURNAL <ArrowUpRight size={16} /></a>
           </div>
@@ -178,7 +178,7 @@ export default function Home() {
           {query.trim() && (
             <div className="search-results">
               {searchResults.length ? searchResults.map((result) => (
-                <a key={result.id} href="#collection" onClick={() => setSearchOpen(false)}>
+                <a key={result.id} href="/collection" onClick={() => setSearchOpen(false)}>
                   <span>{result.category}</span>
                   <strong>{result.title}</strong>
                   <ArrowUpRight size={15} />
@@ -210,7 +210,7 @@ export default function Home() {
             Her gün giyilmek, yakından fark edilmek için tasarlandı.
           </p>
           <div className="hero-buttons">
-            <a className="button button-light" href="#collection">İLK KOLEKSİYONU KEŞFET <ArrowUpRight size={16} /></a>
+            <a className="button button-light" href="/collection">İLK KOLEKSİYONU KEŞFET <ArrowUpRight size={16} /></a>
             <a className="hero-text-link" href="#philosophy">ATLASEN’İ TANI <ArrowDown size={14} /></a>
           </div>
         </div>
@@ -286,7 +286,7 @@ export default function Home() {
         </div>
 
         <div className="category-grid">
-          <a className="category-card category-women" id="women" href="#first-drop">
+          <a className="category-card category-women" id="women" href="/collection">
             <img src={media.women} alt="ATLASEN kadın koleksiyonu için espresso ceket ve taş pantolon görünümü" loading="lazy" />
             <div className="category-shade" />
             <div className="category-index">01 / WOMENSWEAR</div>
@@ -295,7 +295,7 @@ export default function Home() {
               <span className="round-arrow"><ArrowUpRight size={21} /></span>
             </div>
           </a>
-          <a className="category-card category-unisex" id="unisex" href="#first-drop">
+          <a className="category-card category-unisex" id="unisex" href="/collection">
             <img src={media.unisex} alt="ATLASEN unisex koleksiyonu için zeytin overshirt ve koyu pantolon görünümü" loading="lazy" />
             <div className="category-shade" />
             <div className="category-index">02 / UNISEX</div>
@@ -327,7 +327,7 @@ export default function Home() {
           <div className="story-grid">
             {collectionStories.map((story) => (
               <article className="story-card" key={story.id}>
-                <a href="#signature" className="story-image-link" aria-label={story.title + " tasarım hikâyesi"}>
+                <a href={`/collection/${story.slug}`} className="story-image-link" aria-label={story.title + " tasarım hikâyesi"}>
                   <img className={story.imageClass} src={story.image} alt={story.alt} loading="lazy" />
                   <span className="story-index">ATLASEN / {story.id}</span>
                   <span className="story-arrow"><ArrowUpRight size={18} /></span>
@@ -342,7 +342,7 @@ export default function Home() {
           </div>
           <div className="drop-footer">
             <span>NOT A TREND. A LONG-TERM POINT OF VIEW.</span>
-            <a href="#signature">İMZA TASARIMI İNCELE <ArrowUpRight size={15} /></a>
+            <a href="/collection">KOLEKSİYONU İNCELE <ArrowUpRight size={15} /></a>
           </div>
         </div>
       </section>
