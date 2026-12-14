@@ -242,6 +242,46 @@ export default function Home() {
         </div>
       </div>
 
+      <section className="first-drop-section" id="first-drop">
+        <div className="section-wrap">
+          <div className="section-overline section-overline-light">
+            <span>03 / COLLECTION 001</span>
+            <span>STUDIO PREVIEW</span>
+          </div>
+          <div className="drop-heading">
+            <div>
+              <p className="eyebrow eyebrow-light">THE ART OF CONTRAST</p>
+              <h2>İlk tasarım<br /><em>çalışmaları.</em></h2>
+            </div>
+            <div className="drop-side-note">
+              <span className="drop-status"><span /> GELİŞTİRME AŞAMASINDA</span>
+              <p>İlk koleksiyonun tasarım dili, malzeme hedefleri ve imza detayları.</p>
+            </div>
+          </div>
+
+          <div className="story-grid">
+            {collectionStories.map((story) => (
+              <article className="story-card" key={story.id}>
+                <a href={`/collection/${story.slug}`} className="story-image-link" aria-label={story.title + " tasarım hikâyesi"}>
+                  <img className={story.imageClass} src={story.image} alt={story.alt} loading="lazy" />
+                  <span className="story-index">ATLASEN / {story.id}</span>
+                  <span className="story-arrow"><ArrowUpRight size={18} /></span>
+                </a>
+                <div className="story-meta">
+                  <div><span>{story.subtitle}</span><h3>{story.title}</h3></div>
+                  <span className="story-category">{story.category}</span>
+                </div>
+                <p className="story-description">{story.description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="drop-footer">
+            <span>NOT A TREND. A LONG-TERM POINT OF VIEW.</span>
+            <a href="/collection">KOLEKSİYONU İNCELE <ArrowUpRight size={15} /></a>
+          </div>
+        </div>
+      </section>
+
       <section className="intro-section section-wrap" id="philosophy">
         <div className="section-overline">
           <span>01 / THE ATLASEN PHILOSOPHY</span>
@@ -310,45 +350,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="first-drop-section" id="first-drop">
-        <div className="section-wrap">
-          <div className="section-overline section-overline-light">
-            <span>03 / COLLECTION 001</span>
-            <span>STUDIO PREVIEW</span>
-          </div>
-          <div className="drop-heading">
-            <div>
-              <p className="eyebrow eyebrow-light">THE ART OF CONTRAST</p>
-              <h2>İlk tasarım<br /><em>çalışmaları.</em></h2>
-            </div>
-            <div className="drop-side-note">
-              <span className="drop-status"><span /> GELİŞTİRME AŞAMASINDA</span>
-              <p>İlk koleksiyonun tasarım dili, malzeme hedefleri ve imza detayları.</p>
-            </div>
-          </div>
 
-          <div className="story-grid">
-            {collectionStories.map((story) => (
-              <article className="story-card" key={story.id}>
-                <a href={`/collection/${story.slug}`} className="story-image-link" aria-label={story.title + " tasarım hikâyesi"}>
-                  <img className={story.imageClass} src={story.image} alt={story.alt} loading="lazy" />
-                  <span className="story-index">ATLASEN / {story.id}</span>
-                  <span className="story-arrow"><ArrowUpRight size={18} /></span>
-                </a>
-                <div className="story-meta">
-                  <div><span>{story.subtitle}</span><h3>{story.title}</h3></div>
-                  <span className="story-category">{story.category}</span>
-                </div>
-                <p className="story-description">{story.description}</p>
-              </article>
-            ))}
-          </div>
-          <div className="drop-footer">
-            <span>NOT A TREND. A LONG-TERM POINT OF VIEW.</span>
-            <a href="/collection">KOLEKSİYONU İNCELE <ArrowUpRight size={15} /></a>
-          </div>
-        </div>
-      </section>
 
       <section className="signature-section section-wrap" id="signature">
         <div className="section-overline">
