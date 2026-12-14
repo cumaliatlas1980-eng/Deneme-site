@@ -27,13 +27,6 @@ function assertCurrency(currency: string): void {
   }
 }
 
-function toSafeNumber(value: bigint, label: string): number {
-  if (value > BigInt(Number.MAX_SAFE_INTEGER)) {
-    throw new RangeError(`${label} exceeds JavaScript's safe integer range.`);
-  }
-  return Number(value);
-}
-
 /**
  * Format an integer minor-unit amount without using floating point for
  * intermediate arithmetic. Currency precision is taken from Intl/ISO data.
@@ -70,21 +63,37 @@ export function calculatePercentageDiscount(
     throw new RangeError("basisPoints must be an integer between 0 and 10000.");
   }
 
-  const numerator = BigInt(amountMinor) * BigInt(basisPoints);
-  const rounded = (numerator + 5_000n) / 10_000n;
-  return toSafeNumber(rounded, "discount");
+  // Split before multiplication so every intermediate stays within the safe
+  // integer range even when amountMinor is close to MAX_SAFE_INTEGER.
+  const wholeUnits = Math.floor(amountMinor / 10_000);
+  const remainder = amountMinor % 10_000;
+  const discount = wholeUnits * basisPoints +
+    Math.round((remainder * basisPoints) / 10_000);
+
+  if (!Number.isSafeInteger(discount)) {
+    throw new RangeError("Discount exceeds JavaScript's safe integer range.");
+  }
+  return discount;
 }
 
 export function calculateCartSubtotal(lines: CartLineAmount[]): number {
-  const total = lines.reduce((sum, line, index) => {
+  return lines.reduce((sum, line, index) => {
     assertMinorUnits(line.unitAmountMinor, `lines[${index}].unitAmountMinor`);
     if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) {
       throw new RangeError(`lines[${index}].quantity must be a positive safe integer.`);
     }
-    return sum + BigInt(line.unitAmountMinor) * BigInt(line.quantity);
-  }, 0n);
 
-  return toSafeNumber(total, "cart subtotal");
+    const lineTotal = line.unitAmountMinor * line.quantity;
+    if (!Number.isSafeInteger(lineTotal)) {
+      throw new RangeError(`lines[${index}] total exceeds JavaScript's safe integer range.`);
+    }
+
+    const nextTotal = sum + lineTotal;
+    if (!Number.isSafeInteger(nextTotal)) {
+      throw new RangeError("Cart subtotal exceeds JavaScript's safe integer range.");
+    }
+    return nextTotal;
+  }, 0);
 }
 
 /**
@@ -112,15 +121,17 @@ export function calculateOrderTotals(input: OrderTotalsInput): {
     throw new RangeError("discountMinor cannot exceed subtotalMinor.");
   }
 
-  const total = BigInt(subtotalMinor) - BigInt(discountMinor) +
-    BigInt(shippingMinor) + BigInt(taxMinor);
+  const totalMinor = subtotalMinor - discountMinor + shippingMinor + taxMinor;
+  if (!Number.isSafeInteger(totalMinor)) {
+    throw new RangeError("Order total exceeds JavaScript's safe integer range.");
+  }
 
   return {
     subtotalMinor,
     discountMinor,
     shippingMinor,
     taxMinor,
-    totalMinor: toSafeNumber(total, "order total")
+    totalMinor
   };
 }
 
