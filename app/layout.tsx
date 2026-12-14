@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ATLASEN — Form Follows Attitude",
   description: "Contemporary forms. Considered essentials. Discover the ATLASEN collection.",
+  alternates: { canonical: "/" },
   metadataBase: new URL("https://atlasen-studio.vercel.app"),
   openGraph: {
     title: "ATLASEN — Form Follows Attitude",
