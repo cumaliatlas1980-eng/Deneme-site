@@ -4,7 +4,7 @@ import { productConcepts } from "@/lib/catalog";
 const baseUrl = "https://atlasen-studio-atlasen.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/collection"].map((path) => ({
+  const staticRoutes = ["", "/collection", "/size-guide"].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
