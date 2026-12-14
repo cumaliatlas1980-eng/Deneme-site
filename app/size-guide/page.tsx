@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Ruler, ScanLine } from "lucide-react";
 
@@ -17,7 +16,7 @@ const fitTypes = [
   { title:"RELAXED WIDE-LEG", code:"TROUSER", copy:"Kalça ve bacak boyunca rahat hareket alanı; paçada kontrollü geniş silüet." }
 ];
 
-export const metadata = undefined;
+export const metadata: Metadata = { title: "Beden ve Kalıp Rehberi", description: "ATLASEN ölçü alma yöntemi, kalıp dili ve beden geliştirme yaklaşımı." };
 
 export default function SizeGuidePage() {
   return (
