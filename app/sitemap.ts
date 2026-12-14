@@ -5,14 +5,14 @@ const baseUrl = "https://atlasen-studio-atlasen.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/collection"].map((path) => ({
-    url: \`\${baseUrl}\${path}\`,
+    url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.9
   }));
 
   const productRoutes = productConcepts.map((product) => ({
-    url: \`\${baseUrl}/collection/\${product.slug}\`,
+    url: `${baseUrl}/collection/${product.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.75
