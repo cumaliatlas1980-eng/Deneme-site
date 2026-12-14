@@ -91,7 +91,8 @@ async function queryCatalog(options: {
   const category = options.category ?? null;
   const slug = options.slug ?? null;
 
-  const rows = await sql`
+  try {
+    const rows = await sql`
     SELECT
       p.slug,
       p.product_code AS code,
@@ -127,7 +128,16 @@ async function queryCatalog(options: {
     LIMIT 100
   `;
 
-  return (rows as unknown as CatalogRow[]).map(mapCatalogRow);
+    return (rows as unknown as CatalogRow[]).map(mapCatalogRow);
+  } catch {
+    // Public concept pages remain browsable during a temporary database outage.
+    // Live price and stock data are not served from this fallback.
+    console.warn("[ATLASEN] Catalog database unavailable; using static concept data.");
+    return productConcepts.filter((item) =>
+      (!options.category || item.category === options.category) &&
+      (!options.slug || item.slug === options.slug)
+    );
+  }
 }
 
 export async function getCatalogProducts(category?: CollectionCategory): Promise<ProductConcept[]> {
