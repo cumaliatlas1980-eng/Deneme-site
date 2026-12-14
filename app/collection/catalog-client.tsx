@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
-import { type CollectionCategory, type ProductConcept } from "@/lib/catalog";\nimport WishlistButton from "@/components/wishlist-button";
+import { type CollectionCategory, type ProductConcept } from "@/lib/catalog";
+import WishlistButton from "@/components/wishlist-button";
 
 type Filter = "all" | CollectionCategory;
 
