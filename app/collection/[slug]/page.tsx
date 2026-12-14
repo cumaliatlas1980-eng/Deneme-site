@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.name,
     description: product.summary,
     openGraph: {
-      title: \`\${product.name} | ATLASEN\`,
+      title: `${product.name} | ATLASEN`,
       description: product.summary,
       images: [{ url: product.image, alt: product.imageAlt }]
     }
@@ -90,7 +90,7 @@ export default async function ProductConceptPage({ params }: Props) {
         <div className="related-heading"><span>CONTINUE EXPLORING</span><h2>Diğer <em>tasarımlar.</em></h2></div>
         <div className="related-grid">
           {related.map((item) => (
-            <Link className="related-card" href={\`/collection/\${item.slug}\`} key={item.slug}>
+            <Link className="related-card" href={`/collection/${item.slug}`} key={item.slug}>
               <img src={item.image} alt={item.imageAlt} loading="lazy" />
               <span>{item.categoryLabel} / {item.code}</span>
               <strong>{item.name}</strong>
