@@ -70,7 +70,7 @@ export default async function ProductConceptPage({ params }: Props) {
             {product.targetWeight && <div><span>GRAMaj HEDEFİ</span><p>{product.targetWeight}</p></div>}
           </div>
 
-          <div className="product-detail-features">
+          <Link className="product-fit-link" href="/size-guide">BEDEN VE KALIP REHBERİ <ArrowUpRight size={14} /></Link>\n\n          <div className="product-detail-features">
             <h2>Tasarım detayları</h2>
             {product.signatureDetails.map((item) => (
               <p key={item}><Check size={15} /> {item}</p>
