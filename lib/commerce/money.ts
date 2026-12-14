@@ -49,7 +49,7 @@ export function formatMoney(
   const fractionDigits = new Intl.NumberFormat(locale, {
     style: "currency",
     currency
-  }).resolvedOptions().maximumFractionDigits;
+  }).resolvedOptions().maximumFractionDigits ?? 2;
 
   const divisor = 10 ** fractionDigits;
   return new Intl.NumberFormat(locale, {
