@@ -13,8 +13,8 @@ const filters: { value: Filter; label: string }[] = [
   { value: "unisex", label: "UNISEX" }
 ];
 
-export default function CatalogClient() {
-  const [filter, setFilter] = useState<Filter>("all");
+export default function CatalogClient({ initialCategory = "all" }: { initialCategory?: Filter }) {
+  const [filter, setFilter] = useState<Filter>(initialCategory);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
 
