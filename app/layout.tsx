@@ -35,6 +35,13 @@ export const metadata: Metadata = {
     description: "The art of contrast. Contemporary classic and refined street culture.",
     images: ["https://cdn.creativeclaw.co/u/f54c0952/images/71af7400-b9bf-4156-ab43-7a1566e0d7fd.jpg"]
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" }
+    ],
+    apple: "/icon.svg"
+  },
+  manifest: "/manifest.webmanifest",
   robots: {
     index: true,
     follow: true
