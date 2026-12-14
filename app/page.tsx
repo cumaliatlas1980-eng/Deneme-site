@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import WishlistLink from "@/components/wishlist-link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -141,7 +142,8 @@ export default function Home() {
             <Search size={17} />
             <span>ARA</span>
           </button>
-          <a className="header-journal" href="#journal">JOURNAL</a>\n          <WishlistLink />
+          <a className="header-journal" href="#journal">JOURNAL</a>
+          <WishlistLink />
           <a className="header-bag" href="/collection" aria-label="Koleksiyonu aç">
             <ShoppingBag size={17} />
             <span>SHOP COLLECTION</span>
@@ -152,7 +154,8 @@ export default function Home() {
           <div className="mobile-nav">
             <a href="/collection" onClick={closeMenu}>KOLEKSİYON <ArrowUpRight size={16} /></a>
             <a href="/collection?category=women" onClick={closeMenu}>KADIN <ArrowUpRight size={16} /></a>
-            <a href="/collection?category=unisex" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>\n            <a href="/wishlist" onClick={closeMenu}>FAVORİLER <ArrowUpRight size={16} /></a>
+            <a href="/collection?category=unisex" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>
+            <a href="/wishlist" onClick={closeMenu}>FAVORİLER <ArrowUpRight size={16} /></a>
             <a href="#atelier" onClick={closeMenu}>ATELIER <ArrowUpRight size={16} /></a>
             <a href="#journal" onClick={closeMenu}>JOURNAL <ArrowUpRight size={16} /></a>
           </div>
