@@ -1,104 +1,470 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  X
+} from "lucide-react";
 
-const products = [
-  { id: "01", name: "Sculpted Zip Hoodie", category: "CORE / FORM 01", price: "₺4.850", tone: "Stone", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" },
-  { id: "02", name: "Architectural Trouser", category: "CORE / FORM 02", price: "₺3.950", tone: "Graphite", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=1000&q=85" },
-  { id: "03", name: "Essential Heavy Tee", category: "CORE / FORM 03", price: "₺1.850", tone: "Chalk", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
-  { id: "04", name: "Contour Overshirt", category: "CORE / FORM 04", price: "₺5.450", tone: "Olive", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=85" }
+const media = {
+  hero: "https://cdn.creativeclaw.co/u/f54c0952/images/71af7400-b9bf-4156-ab43-7a1566e0d7fd.jpg",
+  women: "https://cdn.creativeclaw.co/u/f54c0952/images/e0e45cc5-3800-4154-b19d-27f78139f438.jpg",
+  unisex: "https://cdn.creativeclaw.co/u/f54c0952/images/b6b6dad7-cc3a-4c08-a1b5-b7d6d1439e59.jpg",
+  heart: "https://cdn.creativeclaw.co/u/f54c0952/images/ca9f4c41-4028-48bc-8ad0-9cedfe767ef6.jpg"
+};
+
+const collectionStories = [
+  {
+    id: "01",
+    title: "The Anatomical Heart",
+    subtitle: "SIGNATURE STUDY",
+    category: "İmza tasarım",
+    description: "Dışarıdan sakin, yakından karakterli. Formun içinde saklı bir duygu.",
+    image: media.heart,
+    alt: "Bordo astarlı, anatomik kalp nakışlı siyah ATLASEN fermuarlı hoodie konsepti",
+    imageClass: "story-image-heart"
+  },
+  {
+    id: "02",
+    title: "Contemporary Structure",
+    subtitle: "WOMENSWEAR",
+    category: "Kadın",
+    description: "Klasik terzilik çizgileri, rahat oranlar ve yumuşak bir güç.",
+    image: media.women,
+    alt: "Taş tonlarında mimari kesimli kadın kombin konsepti",
+    imageClass: "story-image-women"
+  },
+  {
+    id: "03",
+    title: "The Modern Uniform",
+    subtitle: "UNISEX",
+    category: "Unisex",
+    description: "Günlük kullanım için tasarlanmış, ölçülü ve güçlü silüetler.",
+    image: media.unisex,
+    alt: "Zeytin tonlarında overshirt ve rahat kesim pantolonlu unisex kombin konsepti",
+    imageClass: "story-image-unisex"
+  }
+];
+
+const designTargets = [
+  {
+    number: "01",
+    title: "Anatomical Heart Zip Hoodie",
+    line: "İMZA PARÇA / TASARIM HEDEFİ",
+    detail: "350–420 GSM hedef ağırlık",
+    notes: "Çift katmanlı yüksek yaka-kapüşon, iki yönlü metal fermuar, bordo iç detay ve yüksek yoğunluklu kalp nakışı."
+  },
+  {
+    number: "02",
+    title: "Star Map Heavy Tee",
+    line: "GÜNLÜK FORM / TASARIM HEDEFİ",
+    detail: "Yaklaşık 230 GSM hedef ağırlık",
+    notes: "Boxy-relaxed kalıp, yıldız haritası anlatısı, mikro semboller ve dengeli grafik yerleşimi."
+  },
+  {
+    number: "03",
+    title: "Architectural Panel Trouser",
+    line: "HAREKET / TASARIM HEDEFİ",
+    detail: "300–380 GSM hedef ağırlık",
+    notes: "Rahat geniş paça, ergonomik panel dikişleri ve hareketi kısıtlamayan mimari kesim."
+  }
+];
+
+const principles = [
+  { number: "01", title: "Form", text: "Net silüetler, dengeli oranlar ve mimari çizgiler." },
+  { number: "02", title: "Function", text: "Gerçek hayatta rahat hareket eden, giyilebilir tasarım." },
+  { number: "03", title: "Feeling", text: "Yakından fark edilen malzeme, doku ve işçilik." }
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [cart, setCart] = useState<string[]>([]);
-  const [saved, setSaved] = useState<string[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
 
-  const filtered = useMemo(() => products.filter((p) => (p.name + p.category + p.tone).toLowerCase().includes(query.toLowerCase())), [query]);
+  const searchResults = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase("tr");
+    if (!normalized) return collectionStories;
+    return collectionStories.filter((item) =>
+      [item.title, item.subtitle, item.category, item.description].join(" ").toLocaleLowerCase("tr").includes(normalized)
+    );
+  }, [query]);
 
-  function toggleSaved(id: string) {
-    setSaved((items) => items.includes(id) ? items.filter((x) => x !== id) : [...items, id]);
-  }
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main>
-      <div className="announcement">COMPOSED IN CONTRAST. MADE TO MOVE. <span>DISCOVER THE NEW LANGUAGE OF FORM ↗</span></div>
-      <header className="header">
-        <button className="icon-button mobile-menu" aria-label="Menüyü aç" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav className="nav-left"><a href="#collection">COLLECTION</a><a href="#philosophy">PHILOSOPHY</a><a href="#journal">JOURNAL</a></nav>
-        <a className="wordmark" href="#">ATLASEN<span>®</span></a>
-        <div className="nav-right">
-          <button className="text-button search-trigger" onClick={() => setSearchOpen(!searchOpen)}><Search size={16}/> SEARCH</button>
-          <a href="#account" className="text-button account-link">ACCOUNT</a>
-          <button className="bag-button" onClick={() => document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" })} aria-label="Sepete git"><ShoppingBag size={17}/><span>BAG ({cart.length})</span></button>
+    <main className="site-shell">
+      <div className="announcement-bar">
+        <span>ATLASEN STUDIO</span>
+        <span className="announcement-divider" />
+        <span>FIRST COLLECTION / IN DEVELOPMENT</span>
+        <span className="announcement-spacer" />
+        <span>ISTANBUL — WORLDWIDE</span>
+      </div>
+
+      <header className="site-header">
+        <button
+          className="mobile-menu-button icon-control"
+          aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+
+        <a className="brand-mark" href="#top" aria-label="ATLASEN ana sayfa">
+          ATLASEN<span>®</span>
+        </a>
+
+        <nav className="primary-nav" aria-label="Ana menü">
+          <a href="#collection">KOLEKSİYON</a>
+          <a href="#women">KADIN</a>
+          <a href="#unisex">UNISEX</a>
+          <a href="#atelier">ATELIER</a>
+        </nav>
+
+        <div className="header-actions">
+          <button
+            className="header-search icon-control"
+            aria-label="Koleksiyonda ara"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((value) => !value)}
+          >
+            <Search size={17} />
+            <span>ARA</span>
+          </button>
+          <a className="header-journal" href="#journal">JOURNAL</a>
+          <a className="header-bag" href="#first-drop" aria-label="İlk koleksiyon">
+            <ShoppingBag size={17} />
+            <span>FIRST DROP</span>
+          </a>
         </div>
-        {menuOpen && <div className="mobile-panel"><a onClick={() => setMenuOpen(false)} href="#collection">COLLECTION</a><a onClick={() => setMenuOpen(false)} href="#philosophy">PHILOSOPHY</a><a onClick={() => setMenuOpen(false)} href="#journal">JOURNAL</a><a href="#account">ACCOUNT</a></div>}
+
+        {menuOpen && (
+          <div className="mobile-nav">
+            <a href="#collection" onClick={closeMenu}>KOLEKSİYON <ArrowUpRight size={16} /></a>
+            <a href="#women" onClick={closeMenu}>KADIN <ArrowUpRight size={16} /></a>
+            <a href="#unisex" onClick={closeMenu}>UNISEX <ArrowUpRight size={16} /></a>
+            <a href="#atelier" onClick={closeMenu}>ATELIER <ArrowUpRight size={16} /></a>
+            <a href="#journal" onClick={closeMenu}>JOURNAL <ArrowUpRight size={16} /></a>
+          </div>
+        )}
       </header>
 
-      {searchOpen && <div className="search-panel"><Search size={18}/><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the collection..." /><button onClick={() => {setSearchOpen(false);setQuery("");}}><X size={18}/></button></div>}
+      {searchOpen && (
+        <section className="search-drawer" aria-label="Koleksiyon araması">
+          <div className="search-drawer-inner">
+            <Search size={19} />
+            <input
+              autoFocus
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Koleksiyonda ara: kadın, unisex, hoodie..."
+              aria-label="Arama"
+            />
+            <span className="search-count">{searchResults.length} SONUÇ</span>
+            <button className="icon-control" onClick={() => { setSearchOpen(false); setQuery(""); }} aria-label="Aramayı kapat">
+              <X size={19} />
+            </button>
+          </div>
+          {query.trim() && (
+            <div className="search-results">
+              {searchResults.length ? searchResults.map((result) => (
+                <a key={result.id} href="#collection" onClick={() => setSearchOpen(false)}>
+                  <span>{result.category}</span>
+                  <strong>{result.title}</strong>
+                  <ArrowUpRight size={15} />
+                </a>
+              )) : <p>Bu aramayla eşleşen bir tasarım bulunamadı.</p>}
+            </div>
+          )}
+        </section>
+      )}
 
-      <section className="hero">
-        <div className="hero-image" role="img" aria-label="ATLASEN contemporary fashion campaign" />
-        <div className="hero-shade" />
-        <div className="hero-kicker"><span>ATLASEN STUDIO — 001</span><span>ISTANBUL / EVERYWHERE</span></div>
-        <div className="hero-copy">
-          <p className="eyebrow light">THE ART OF CONTRAST</p>
-          <h1>FORM FOLLOWS<br/><em>ATTITUDE.</em></h1>
-          <p className="hero-desc">A considered balance of structure, movement<br/>and the freedom to define your own form.</p>
-          <a className="light-link" href="#collection">EXPLORE THE COLLECTION <ArrowUpRight size={17}/></a>
+      <section className="hero" id="top">
+        <img
+          className="hero-photo"
+          src={media.hero}
+          alt="ATLASEN ilk koleksiyonu için kadın ve unisex tasarım görünümleri"
+          fetchPriority="high"
+        />
+        <div className="hero-overlay" />
+        <div className="hero-topline">
+          <span>ATLASEN — COLLECTION 001</span>
+          <span>CONTEMPORARY CLASSIC / STREET CULTURE</span>
         </div>
-        <div className="hero-index"><span>01</span><span className="index-line"/><span>04</span></div>
-        <div className="hero-bottom"><span>CONTEMPORARY UNIFORM / VOL. 001</span><span>SCROLL TO EXPLORE <ArrowDown size={14}/></span></div>
-      </section>
 
-      <section className="intro section-pad" id="philosophy">
-        <div className="section-label"><span>01 / OUR PHILOSOPHY</span><span>DESIGNED WITH INTENTION</span></div>
-        <div className="intro-grid">
-          <h2>Quiet in form.<br/><em>Distinct in detail.</em></h2>
-          <div className="intro-copy"><p>ATLASEN explores the space between contemporary classic and modern street culture. We create considered pieces where architectural lines meet everyday ease.</p><p>Nothing is incidental. Every proportion, texture and finish has a reason to exist.</p><a className="dark-link" href="#journal">OUR APPROACH <ArrowUpRight size={16}/></a></div>
+        <div className="hero-content">
+          <p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> THE ART OF CONTRAST</p>
+          <h1>FORM FOLLOWS<br /><em>ATTITUDE.</em></h1>
+          <p className="hero-description">
+            Çağdaş klasik ile modern sokak kültürünün kesişiminde.
+            Her gün giyilmek, yakından fark edilmek için tasarlandı.
+          </p>
+          <div className="hero-buttons">
+            <a className="button button-light" href="#collection">İLK KOLEKSİYONU KEŞFET <ArrowUpRight size={16} /></a>
+            <a className="hero-text-link" href="#philosophy">ATLASEN’İ TANI <ArrowDown size={14} /></a>
+          </div>
         </div>
-        <div className="intro-rule"><span>01 — FORM</span><span>02 — FUNCTION</span><span>03 — FEELING</span></div>
-      </section>
 
-      <section className="campaign">
-        <div className="campaign-image" />
-        <div className="campaign-note"><span className="eyebrow">A STUDY IN PROPORTION / 001</span><h3>Designed to<br/><em>be lived in.</em></h3><p>Everyday pieces. Uncommon perspective.</p><a className="light-link" href="#collection">DISCOVER THE EDIT <ArrowUpRight size={16}/></a></div>
-      </section>
-
-      <section className="collection section-pad" id="collection">
-        <div className="section-label"><span>02 / THE COLLECTION</span><span>CORE SERIES — 001</span></div>
-        <div className="collection-heading"><div><p className="eyebrow">THE ATLASEN UNIFORM</p><h2>Essential forms.<br/><em>Individual expression.</em></h2></div><a className="dark-link desktop-only" href="#collection">VIEW ALL PIECES <ArrowUpRight size={16}/></a></div>
-        {query && <p className="results-note">{filtered.length} result(s) for “{query}”</p>}
-        <div className="product-grid">
-          {filtered.map((product) => <article className="product-card" key={product.id}>
-            <div className="product-image-wrap"><img src={product.image} alt={product.name}/><span className="product-number">A / {product.id}</span><button className={saved.includes(product.id) ? "save-button saved" : "save-button"} onClick={() => toggleSaved(product.id)} aria-label="Favorilere ekle"><Heart size={17} fill={saved.includes(product.id) ? "currentColor" : "none"}/></button><button className="quick-add" onClick={() => setCart((items) => [...items, product.id])}>ADD TO BAG <ArrowUpRight size={14}/></button></div>
-            <div className="product-meta"><div><h3>{product.name}</h3><p>{product.category} · {product.tone}</p></div><strong>{product.price}</strong></div>
-          </article>)}
-          {filtered.length === 0 && <p className="empty-results">No pieces found. Try another search.</p>}
+        <div className="hero-edition">
+          <span className="edition-number">001</span>
+          <span className="edition-rule" />
+          <span>DESIGNED WITH INTENTION</span>
         </div>
-        <div className="collection-foot"><span>DESIGNED FOR MOVEMENT. REFINED FOR EVERY DAY.</span><a className="dark-link" href="#newsletter">STAY IN THE LOOP <ArrowRight size={16}/></a></div>
+        <div className="hero-bottomline">
+          <span>01 — 03 / THE FIRST STUDY</span>
+          <span>SCROLL TO EXPLORE <ArrowDown size={14} /></span>
+        </div>
       </section>
 
-      <section className="manifesto" id="journal">
-        <div className="manifesto-image" />
-        <div className="manifesto-copy"><p className="eyebrow light">03 / THE ATLASEN POINT OF VIEW</p><h2>Less noise.<br/><em>More meaning.</em></h2><p>We believe personal style is not about being seen. It is about knowing who you are — and choosing every detail with purpose.</p><a className="light-link" href="#newsletter">READ OUR JOURNAL <ArrowUpRight size={16}/></a></div>
+      <div className="brand-ribbon" aria-label="ATLASEN tasarım yaklaşımı">
+        <div className="brand-ribbon-track">
+          <span>CONTEMPORARY CLASSIC</span><i>✳</i>
+          <span>REFINED STREET CULTURE</span><i>✳</i>
+          <span>ARCHITECTURAL DETAILS</span><i>✳</i>
+          <span>BUILT TO BE WORN</span><i>✳</i>
+          <span>CONTEMPORARY CLASSIC</span><i>✳</i>
+          <span>REFINED STREET CULTURE</span><i>✳</i>
+          <span>ARCHITECTURAL DETAILS</span><i>✳</i>
+          <span>BUILT TO BE WORN</span><i>✳</i>
+        </div>
+      </div>
+
+      <section className="intro-section section-wrap" id="philosophy">
+        <div className="section-overline">
+          <span>01 / THE ATLASEN PHILOSOPHY</span>
+          <span>DESIGNED IN ISTANBUL</span>
+        </div>
+        <div className="intro-layout">
+          <div className="intro-heading">
+            <p className="eyebrow">A DIFFERENT KIND OF UNIFORM</p>
+            <h2>Sade görünür.<br /><em>Yakından anlatır.</em></h2>
+          </div>
+          <div className="intro-copy">
+            <p>
+              ATLASEN; çağdaş klasik giyimin rafine çizgisini, modern sokak giyiminin
+              özgür tavrıyla bir araya getirir. Amacımız yalnızca iyi görünen parçalar
+              değil; karakteri, konforu ve detayları birlikte taşıyan tasarımlar yaratmak.
+            </p>
+            <p>
+              Her dikişin, her dokunun ve her oranın bir nedeni olmalı. Dışarıdan
+              yalın; yakından özgün.
+            </p>
+            <a className="text-link" href="#atelier">TASARIM YAKLAŞIMIMIZ <ArrowUpRight size={16} /></a>
+          </div>
+        </div>
+        <div className="principle-row">
+          {principles.map((item) => (
+            <div className="principle" key={item.number}>
+              <span>{item.number}</span>
+              <div><strong>{item.title}</strong><p>{item.text}</p></div>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <section className="newsletter section-pad" id="newsletter">
-        <div className="section-label"><span>04 / STAY CONNECTED</span><span>NOTES FROM ATLASEN</span></div>
-        <div className="newsletter-content"><div><p className="eyebrow">THE ATLASEN LETTER</p><h2>A closer look<br/><em>at what comes next.</em></h2></div><form onSubmit={(e) => {e.preventDefault(); if(email.includes("@")) setSubscribed(true);}}><label htmlFor="email">Be first to discover new releases, stories and studio notes.</label><div className="email-row"><input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email address"/><button type="submit" aria-label="Abone ol"><ArrowRight/></button></div><small>{subscribed ? "Thank you. You are on the list." : "By subscribing, you agree to receive occasional updates from ATLASEN."}</small></form></div>
+      <section className="category-section section-wrap" id="collection">
+        <div className="section-overline">
+          <span>02 / EXPLORE THE COLLECTION</span>
+          <span>WOMEN & UNISEX</span>
+        </div>
+        <div className="section-heading-row">
+          <div>
+            <p className="eyebrow">THE ATLASEN WARDROBE</p>
+            <h2>İki ifade.<br /><em>Tek bir tasarım dili.</em></h2>
+          </div>
+          <p className="section-heading-note">Günlük hayat için geliştirilen, tek başına da birlikte de güçlü duran formlar.</p>
+        </div>
+
+        <div className="category-grid">
+          <a className="category-card category-women" id="women" href="#first-drop">
+            <img src={media.women} alt="ATLASEN kadın koleksiyonu için espresso ceket ve taş pantolon görünümü" loading="lazy" />
+            <div className="category-shade" />
+            <div className="category-index">01 / WOMENSWEAR</div>
+            <div className="category-bottom">
+              <div><h3>Women</h3><p>Contemporary classic, yeniden yorumlandı.</p></div>
+              <span className="round-arrow"><ArrowUpRight size={21} /></span>
+            </div>
+          </a>
+          <a className="category-card category-unisex" id="unisex" href="#first-drop">
+            <img src={media.unisex} alt="ATLASEN unisex koleksiyonu için zeytin overshirt ve koyu pantolon görünümü" loading="lazy" />
+            <div className="category-shade" />
+            <div className="category-index">02 / UNISEX</div>
+            <div className="category-bottom">
+              <div><h3>Unisex</h3><p>Modern uniform. Kişisel ifade.</p></div>
+              <span className="round-arrow"><ArrowUpRight size={21} /></span>
+            </div>
+          </a>
+        </div>
       </section>
 
-      <footer className="footer">
-        <div className="footer-top"><a className="footer-logo" href="#">ATLASEN<span>®</span></a><p>FORM FOLLOWS ATTITUDE.</p><a className="back-top" href="#">BACK TO TOP ↑</a></div>
-        <div className="footer-bottom"><span>© 2026 ATLASEN STUDIO. ALL RIGHTS RESERVED.</span><div><a href="#privacy">PRIVACY</a><a href="#terms">TERMS</a><a href="#contact">CONTACT</a></div><span>ISTANBUL / EVERYWHERE</span></div>
+      <section className="first-drop-section" id="first-drop">
+        <div className="section-wrap">
+          <div className="section-overline section-overline-light">
+            <span>03 / COLLECTION 001</span>
+            <span>STUDIO PREVIEW</span>
+          </div>
+          <div className="drop-heading">
+            <div>
+              <p className="eyebrow eyebrow-light">THE ART OF CONTRAST</p>
+              <h2>İlk tasarım<br /><em>çalışmaları.</em></h2>
+            </div>
+            <div className="drop-side-note">
+              <span className="drop-status"><span /> GELİŞTİRME AŞAMASINDA</span>
+              <p>İlk koleksiyonun tasarım dili, malzeme hedefleri ve imza detayları.</p>
+            </div>
+          </div>
+
+          <div className="story-grid">
+            {collectionStories.map((story) => (
+              <article className="story-card" key={story.id}>
+                <a href="#signature" className="story-image-link" aria-label={story.title + " tasarım hikâyesi"}>
+                  <img className={story.imageClass} src={story.image} alt={story.alt} loading="lazy" />
+                  <span className="story-index">ATLASEN / {story.id}</span>
+                  <span className="story-arrow"><ArrowUpRight size={18} /></span>
+                </a>
+                <div className="story-meta">
+                  <div><span>{story.subtitle}</span><h3>{story.title}</h3></div>
+                  <span className="story-category">{story.category}</span>
+                </div>
+                <p className="story-description">{story.description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="drop-footer">
+            <span>NOT A TREND. A LONG-TERM POINT OF VIEW.</span>
+            <a href="#signature">İMZA TASARIMI İNCELE <ArrowUpRight size={15} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="signature-section section-wrap" id="signature">
+        <div className="section-overline">
+          <span>04 / THE SIGNATURE PIECE</span>
+          <span>ANATOMICAL HEART — THE ART OF CONTRAST</span>
+        </div>
+        <div className="signature-layout">
+          <div className="signature-visual">
+            <img src={media.heart} alt="Siyah fermuarlı hoodie üzerinde bordo astar ve anatomik kalp nakışı detaylı tasarım konsepti" loading="lazy" />
+            <span className="visual-caption">STUDIO IMAGE / DESIGN CONCEPT 001</span>
+            <span className="visual-mark">A.</span>
+          </div>
+          <div className="signature-copy">
+            <p className="eyebrow">FORM FOLLOWS ATTITUDE</p>
+            <h2>İçeride<br /><em>başka bir dünya.</em></h2>
+            <p className="signature-lead">
+              Anatomik kalp; iç dünyayı, yıldızlar yönü ve hayalleri, geometrik çizgiler
+              ise kişisel yolu temsil eder. İlk bakışta yalın, yaklaştıkça katmanlı.
+            </p>
+            <div className="signature-details">
+              <div><span>01</span><p><strong>Görünür sadelik</strong>Güçlü silüet, ölçülü grafik dili.</p></div>
+              <div><span>02</span><p><strong>İç detay</strong>Bordo astar, özel etiket ve metal donanım.</p></div>
+              <div><span>03</span><p><strong>İşçilik</strong>Yüksek yoğunluklu nakış ve ergonomik dikişler.</p></div>
+            </div>
+            <a className="text-link" href="#design-specs">TASARIM HEDEFLERİNİ GÖR <ArrowUpRight size={16} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="spec-section section-wrap" id="design-specs">
+        <div className="section-overline">
+          <span>05 / PRODUCT DEVELOPMENT</span>
+          <span>DESIGN TARGETS — NOT FINAL SPECS</span>
+        </div>
+        <div className="spec-heading">
+          <div><p className="eyebrow">THOUGHTFUL BY DESIGN</p><h2>Detayda fark.<br /><em>Giyimde rahatlık.</em></h2></div>
+          <p>Teknik değerler üretim numunesi, kumaş tedariki ve kullanım testleriyle kesinleştirilecek tasarım hedefleridir.</p>
+        </div>
+        <div className="spec-list">
+          {designTargets.map((item) => (
+            <article className="spec-row" key={item.number}>
+              <span className="spec-number">{item.number}</span>
+              <div className="spec-title"><span>{item.line}</span><h3>{item.title}</h3></div>
+              <p className="spec-notes">{item.notes}</p>
+              <div className="spec-weight">{item.detail}</div>
+              <ArrowUpRight className="spec-arrow" size={18} />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="atelier-section" id="atelier">
+        <div className="atelier-inner section-wrap">
+          <div className="atelier-topline"><span>06 / ATLASEN ATELIER</span><span>FROM IDEA TO OBJECT</span></div>
+          <div className="atelier-content">
+            <p className="eyebrow eyebrow-light"><Sparkles size={14} /> THE HOUSE OF CREATION</p>
+            <h2>Bir marka değil.<br /><em>Bir tasarım evi.</em></h2>
+            <p>
+              ATLASEN’in uzun vadeli vizyonu; kendi tasarım dilini, ürün geliştirme
+              sistemini, üretim ağını ve yaratıcı topluluğunu kuran bağımsız bir moda evi.
+            </p>
+            <div className="atelier-points">
+              <span><Check size={15} /> Özgün tasarım ve marka kimliği</span>
+              <span><Check size={15} /> Kontrollü ürün geliştirme ve üretim</span>
+              <span><Check size={15} /> Tasarımcılarla açık iş birliği modeli</span>
+            </div>
+            <a className="button button-light" href="#journal">ATLASEN’İN YAKLAŞIMI <ArrowUpRight size={16} /></a>
+          </div>
+          <div className="atelier-seal"><span>ATLASEN</span><i>®</i><small>INDEPENDENT<br />FASHION HOUSE</small></div>
+        </div>
+      </section>
+
+      <section className="journal-section section-wrap" id="journal">
+        <div className="section-overline">
+          <span>07 / NOTES FROM THE STUDIO</span>
+          <span>PROCESS / MATERIAL / CULTURE</span>
+        </div>
+        <div className="journal-layout">
+          <div><p className="eyebrow">BEHIND THE FORM</p><h2>İlhamdan<br /><em>ürüne.</em></h2></div>
+          <div className="journal-copy">
+            <p>
+              Koleksiyon geliştirme süreci yalnızca bir görünüm seçmekten ibaret değil.
+              Kalıp, kumaş gramajı, dikiş geometrisi, aksesuar, astar ve kullanım testleri
+              aynı tasarım kararının parçaları.
+            </p>
+            <a className="text-link" href="#design-specs">GELİŞTİRME NOTLARINI İNCELE <ArrowUpRight size={16} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="closing-section">
+        <div className="closing-image">
+          <img src={media.hero} alt="ATLASEN koleksiyonunun kadın ve unisex ortak stil dili" loading="lazy" />
+          <div className="closing-shade" />
+        </div>
+        <div className="closing-copy">
+          <p className="eyebrow eyebrow-light">ATLASEN / EST. IN INTENTION</p>
+          <h2>Wear your<br /><em>own direction.</em></h2>
+          <a className="button button-light" href="#top">BAŞA DÖN <ArrowUpRight size={16} /></a>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a className="footer-wordmark" href="#top">ATLASEN<span>®</span></a>
+            <p>FORM FOLLOWS ATTITUDE.</p>
+            <span className="footer-location">ISTANBUL — WORLDWIDE</span>
+          </div>
+          <div className="footer-column"><span>EXPLORE</span><a href="#collection">Koleksiyon</a><a href="#women">Kadın</a><a href="#unisex">Unisex</a><a href="#signature">İmza tasarım</a></div>
+          <div className="footer-column"><span>THE HOUSE</span><a href="#philosophy">Felsefe</a><a href="#atelier">Atelier</a><a href="#journal">Journal</a><a href="#design-specs">Ürün geliştirme</a></div>
+          <div className="footer-note"><span>THE FIRST COLLECTION</span><p>Yeni formlar, malzemeler ve ATLASEN dünyasından notlar için bizi takipte kalın.</p><a href="#top">YUKARI DÖN <ArrowUpRight size={14} /></a></div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 ATLASEN. ALL RIGHTS RESERVED.</span>
+          <span>INDEPENDENT FASHION HOUSE</span>
+          <span>DESIGNED WITH INTENTION.</span>
+        </div>
       </footer>
-      {cart.length > 0 && <div className="cart-toast"><ShoppingBag size={16}/> {cart.length} item(s) added to your bag <button onClick={() => setCart([])}>CLEAR</button></div>}
     </main>
   );
 }
