@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
-import { getProductConcept, productConcepts } from "@/lib/catalog";
+import { getCatalogProductBySlug, getCatalogProducts } from "@/lib/catalog-repository";
 import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return productConcepts.map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductConcept(slug);
+  const product = await getCatalogProductBySlug(slug);
   if (!product) return { title: "Tasarım bulunamadı" };
   return {
     title: product.name,
@@ -29,10 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductConceptPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProductConcept(slug);
+  const product = await getCatalogProductBySlug(slug);
   if (!product) notFound();
 
-  const related = productConcepts.filter((item) => item.slug !== product.slug);
+  const related = (await getCatalogProducts()).filter((item) => item.slug !== product.slug);
 
   return (
     <main className="product-detail-page">
@@ -60,7 +58,7 @@ export default async function ProductConceptPage({ params }: Props) {
 
           <div className="product-detail-status">
             <span className="product-detail-status-dot" />
-            <div><strong>ÜRETİM AŞAMASINDA</strong><small>{product.stage}</small></div>
+            <div><strong>ÜRÜN GELİŞTİRME AŞAMASINDA</strong><small>{product.stage}</small></div>
           </div>
 
           <p className="product-detail-story">{product.story}</p>
