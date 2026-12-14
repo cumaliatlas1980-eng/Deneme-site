@@ -99,7 +99,7 @@ export default function CatalogClient() {
           <div className="catalog-product-grid">
             {visibleProducts.map((product, index) => (
               <article className="catalog-product" key={product.slug}>
-                <Link className="catalog-product-image" href={\`/collection/\${product.slug}\`}>
+                <Link className="catalog-product-image" href={`/collection/${product.slug}`}>
                   <img src={product.image} alt={product.imageAlt} loading={index < 2 ? "eager" : "lazy"} />
                   <span className="catalog-product-code">{product.code}</span>
                   <span className="catalog-concept-label">TASARIM KONSEPTİ</span>
@@ -108,10 +108,10 @@ export default function CatalogClient() {
                 <div className="catalog-product-meta">
                   <div>
                     <span className="catalog-product-category">{product.categoryLabel} / {product.tag}</span>
-                    <h3><Link href={\`/collection/\${product.slug}\`}>{product.name}</Link></h3>
+                    <h3><Link href={`/collection/${product.slug}`}>{product.name}</Link></h3>
                     <p>{product.summary}</p>
                   </div>
-                  <Link className="catalog-view-link" href={\`/collection/\${product.slug}\`} aria-label={product.name + " detaylarını incele"}>
+                  <Link className="catalog-view-link" href={`/collection/${product.slug}`} aria-label={product.name + " detaylarını incele"}>
                     <ArrowUpRight size={17} />
                   </Link>
                 </div>
