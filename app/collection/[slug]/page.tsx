@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { getCatalogProductBySlug, getCatalogProducts } from "@/lib/catalog-repository";
-import { notFound } from "next/navigation";\nimport WishlistButton from "@/components/wishlist-button";
+import { notFound } from "next/navigation";
+import WishlistButton from "@/components/wishlist-button";
 
 type Props = {
   params: Promise<{ slug: string }>;
