@@ -242,6 +242,43 @@ export default function Home() {
         </div>
       </div>
 
+      <section className="shop-preview section-wrap" id="shop">
+        <div className="shop-preview-head">
+          <div>
+            <p className="eyebrow">COLLECTION 001 / STUDIO EDIT</p>
+            <h2>Designed to be<br /><em>worn differently.</em></h2>
+          </div>
+          <div className="shop-preview-intro">
+            <span className="shop-preview-status"><i /> DESIGN PREVIEW — NOT YET FOR SALE</span>
+            <p>İlk ATLASEN seçkisi. Ürün geliştirme aşamasındaki dört tasarım; gerçek üretim, fiyat ve stok bilgileri kesinleştiğinde satışa açılacak.</p>
+            <a className="text-link" href="/collection">TÜM TASARIMLARI İNCELE <ArrowUpRight size={15} /></a>
+          </div>
+        </div>
+        <div className="shop-product-grid">
+          <a className="shop-product-card" href="/collection/anatomical-heart-zip-hoodie">
+            <div className="shop-product-image"><img src={media.heart} alt="Anatomical Heart Zip Hoodie tasarım konsepti" loading="lazy" /><span className="shop-product-index">01 / SIGNATURE</span><span className="shop-product-open"><ArrowUpRight size={18} /></span></div>
+            <div className="shop-product-meta"><div><span>UNISEX / OUTERWEAR</span><h3>Anatomical Heart Zip Hoodie</h3></div><span className="shop-product-state">CONCEPT</span></div>
+            <p>Yüksek yaka, bordo iç detay ve anatomik nakış çalışması.</p>
+          </a>
+          <a className="shop-product-card" href="/collection/star-map-heavy-tee">
+            <div className="shop-product-image shop-product-image-tee"><img src="/tee-concept.svg" alt="Star Map Heavy Tee tasarım illüstrasyonu" loading="lazy" /><span className="shop-product-index">02 / GRAPHIC STUDY</span><span className="shop-product-open"><ArrowUpRight size={18} /></span></div>
+            <div className="shop-product-meta"><div><span>UNISEX / JERSEY</span><h3>Star Map Heavy Tee</h3></div><span className="shop-product-state">CONCEPT</span></div>
+            <p>Yıldız geometrisi ve kişisel yön fikrinden doğan grafik dil.</p>
+          </a>
+          <a className="shop-product-card" href="/collection/architectural-panel-trouser">
+            <div className="shop-product-image"><img src={media.unisex} alt="Architectural Panel Trouser tasarım konsepti" loading="lazy" /><span className="shop-product-index">03 / MODERN UNIFORM</span><span className="shop-product-open"><ArrowUpRight size={18} /></span></div>
+            <div className="shop-product-meta"><div><span>UNISEX / TROUSERS</span><h3>Architectural Panel Trouser</h3></div><span className="shop-product-state">CONCEPT</span></div>
+            <p>Geniş paça, ergonomik panel ve hareket odaklı form.</p>
+          </a>
+          <a className="shop-product-card" href="/collection/sculpted-tailoring-blazer">
+            <div className="shop-product-image"><img src={media.women} alt="Sculpted Tailoring Blazer tasarım konsepti" loading="lazy" /><span className="shop-product-index">04 / FORM STUDY</span><span className="shop-product-open"><ArrowUpRight size={18} /></span></div>
+            <div className="shop-product-meta"><div><span>WOMENSWEAR / TAILORING</span><h3>Sculpted Tailoring Blazer</h3></div><span className="shop-product-state">CONCEPT</span></div>
+            <p>Yapılandırılmış omuz ve dengeli, zamansız terzilik yorumu.</p>
+          </a>
+        </div>
+        <div className="shop-preview-foot"><span>FOUR DESIGN STUDIES / ONE HOUSE</span><a href="/collection">EXPLORE COLLECTION <ArrowUpRight size={15} /></a></div>
+      </section>
+
       <section className="first-drop-section" id="first-drop">
         <div className="section-wrap">
           <div className="section-overline section-overline-light">
