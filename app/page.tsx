@@ -142,7 +142,7 @@ export default function Home() {
             <Search size={17} />
             <span>ARA</span>
           </button>
-          <a className="header-journal" href="#journal">JOURNAL</a>
+          <a className="header-journal" href="/collection">SHOP ALL</a>
           <WishlistLink />
           <a className="header-bag" href="/collection" aria-label="Koleksiyonu aç">
             <ShoppingBag size={17} />
@@ -279,79 +279,6 @@ export default function Home() {
         <div className="shop-preview-foot"><span>FOUR DESIGN STUDIES / ONE HOUSE</span><a href="/collection">EXPLORE COLLECTION <ArrowUpRight size={15} /></a></div>
       </section>
 
-      <section className="first-drop-section" id="first-drop">
-        <div className="section-wrap">
-          <div className="section-overline section-overline-light">
-            <span>03 / COLLECTION 001</span>
-            <span>STUDIO PREVIEW</span>
-          </div>
-          <div className="drop-heading">
-            <div>
-              <p className="eyebrow eyebrow-light">THE ART OF CONTRAST</p>
-              <h2>İlk tasarım<br /><em>çalışmaları.</em></h2>
-            </div>
-            <div className="drop-side-note">
-              <span className="drop-status"><span /> GELİŞTİRME AŞAMASINDA</span>
-              <p>İlk koleksiyonun tasarım dili, malzeme hedefleri ve imza detayları.</p>
-            </div>
-          </div>
-
-          <div className="story-grid">
-            {collectionStories.map((story) => (
-              <article className="story-card" key={story.id}>
-                <a href={`/collection/${story.slug}`} className="story-image-link" aria-label={story.title + " tasarım hikâyesi"}>
-                  <img className={story.imageClass} src={story.image} alt={story.alt} loading="lazy" />
-                  <span className="story-index">ATLASEN / {story.id}</span>
-                  <span className="story-arrow"><ArrowUpRight size={18} /></span>
-                </a>
-                <div className="story-meta">
-                  <div><span>{story.subtitle}</span><h3>{story.title}</h3></div>
-                  <span className="story-category">{story.category}</span>
-                </div>
-                <p className="story-description">{story.description}</p>
-              </article>
-            ))}
-          </div>
-          <div className="drop-footer">
-            <span>NOT A TREND. A LONG-TERM POINT OF VIEW.</span>
-            <a href="/collection">KOLEKSİYONU İNCELE <ArrowUpRight size={15} /></a>
-          </div>
-        </div>
-      </section>
-
-      <section className="intro-section section-wrap" id="philosophy">
-        <div className="section-overline">
-          <span>01 / THE ATLASEN PHILOSOPHY</span>
-          <span>DESIGNED IN ISTANBUL</span>
-        </div>
-        <div className="intro-layout">
-          <div className="intro-heading">
-            <p className="eyebrow">A DIFFERENT KIND OF UNIFORM</p>
-            <h2>Sade görünür.<br /><em>Yakından anlatır.</em></h2>
-          </div>
-          <div className="intro-copy">
-            <p>
-              ATLASEN; çağdaş klasik giyimin rafine çizgisini, modern sokak giyiminin
-              özgür tavrıyla bir araya getirir. Amacımız yalnızca iyi görünen parçalar
-              değil; karakteri, konforu ve detayları birlikte taşıyan tasarımlar yaratmak.
-            </p>
-            <p>
-              Her dikişin, her dokunun ve her oranın bir nedeni olmalı. Dışarıdan
-              yalın; yakından özgün.
-            </p>
-            <a className="text-link" href="#atelier">TASARIM YAKLAŞIMIMIZ <ArrowUpRight size={16} /></a>
-          </div>
-        </div>
-        <div className="principle-row">
-          {principles.map((item) => (
-            <div className="principle" key={item.number}>
-              <span>{item.number}</span>
-              <div><strong>{item.title}</strong><p>{item.text}</p></div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="category-section section-wrap" id="collection">
         <div className="section-overline">
           <span>02 / EXPLORE THE COLLECTION</span>
@@ -387,9 +314,7 @@ export default function Home() {
         </div>
       </section>
 
-
-
-      <section className="signature-section section-wrap" id="signature">
+<section className="signature-section section-wrap" id="signature">
         <div className="section-overline">
           <span>04 / THE SIGNATURE PIECE</span>
           <span>ANATOMICAL HEART — THE ART OF CONTRAST</span>
@@ -417,7 +342,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="spec-section section-wrap" id="design-specs">
+<section className="spec-section section-wrap" id="design-specs">
         <div className="section-overline">
           <span>05 / PRODUCT DEVELOPMENT</span>
           <span>DESIGN TARGETS — NOT FINAL SPECS</span>
@@ -439,7 +364,40 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="atelier-section" id="atelier">
+<section className="intro-section section-wrap" id="philosophy">
+        <div className="section-overline">
+          <span>01 / THE ATLASEN PHILOSOPHY</span>
+          <span>DESIGNED IN ISTANBUL</span>
+        </div>
+        <div className="intro-layout">
+          <div className="intro-heading">
+            <p className="eyebrow">A DIFFERENT KIND OF UNIFORM</p>
+            <h2>Sade görünür.<br /><em>Yakından anlatır.</em></h2>
+          </div>
+          <div className="intro-copy">
+            <p>
+              ATLASEN; çağdaş klasik giyimin rafine çizgisini, modern sokak giyiminin
+              özgür tavrıyla bir araya getirir. Amacımız yalnızca iyi görünen parçalar
+              değil; karakteri, konforu ve detayları birlikte taşıyan tasarımlar yaratmak.
+            </p>
+            <p>
+              Her dikişin, her dokunun ve her oranın bir nedeni olmalı. Dışarıdan
+              yalın; yakından özgün.
+            </p>
+            <a className="text-link" href="#atelier">TASARIM YAKLAŞIMIMIZ <ArrowUpRight size={16} /></a>
+          </div>
+        </div>
+        <div className="principle-row">
+          {principles.map((item) => (
+            <div className="principle" key={item.number}>
+              <span>{item.number}</span>
+              <div><strong>{item.title}</strong><p>{item.text}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+<section className="atelier-section" id="atelier">
         <div className="atelier-inner section-wrap">
           <div className="atelier-topline"><span>06 / ATLASEN ATELIER</span><span>FROM IDEA TO OBJECT</span></div>
           <div className="atelier-content">
@@ -460,7 +418,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="journal-section section-wrap" id="journal">
+<section className="journal-section section-wrap" id="journal">
         <div className="section-overline">
           <span>07 / NOTES FROM THE STUDIO</span>
           <span>PROCESS / MATERIAL / CULTURE</span>
@@ -478,7 +436,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="closing-section">
+<section className="closing-section">
         <div className="closing-image">
           <img src={media.hero} alt="ATLASEN koleksiyonunun kadın ve unisex ortak stil dili" loading="lazy" />
           <div className="closing-shade" />
